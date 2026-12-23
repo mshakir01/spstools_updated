@@ -1,0 +1,147 @@
+/* All movement lives here. It only uses transform, opacity and clip-path, so scrolling stays smooth. */
+@keyframes rise { from { opacity: 0; transform: translateY(32px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes lift-in { from { transform: translateY(110%); } }
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes uncover { from { clip-path: inset(100% 0 0 0 round 16px); } to { clip-path: inset(0 0 0 0 round 16px); } }
+@keyframes settle { from { transform: scale(1.16); } }
+
+/* ---------- Hero ---------- */
+
+/* Opening: words rise line by line, then the strip below arrives */
+.hero-chip { animation: rise 900ms 100ms var(--glide) backwards; }
+.hero .line > span { animation: lift-in 1200ms 180ms var(--glide) backwards; }
+.hero .line + .line > span { animation-delay: 300ms; }
+.hero-text { animation: rise 1000ms 560ms var(--glide) backwards; }
+.hero .actions { animation: rise 1000ms 680ms var(--glide) backwards; }
+.hero-control { animation: fade 1000ms 900ms var(--ease) backwards; }
+.hero-trust { animation: rise 1100ms 800ms var(--glide) backwards; }
+.hero-trust li { animation: fade 900ms var(--glide) backwards; }
+.hero-trust li:nth-child(1) { animation-delay: 950ms; }
+.hero-trust li:nth-child(2) { animation-delay: 1050ms; }
+.hero-trust li:nth-child(3) { animation-delay: 1150ms; }
+.hero-trust li:nth-child(4) { animation-delay: 1250ms; }
+
+/* Photo change: a glowing blade line cuts across and uncovers the next photo */
+.hero-layer img { animation: settle 7s var(--glide) backwards; }
+.hero-layer[data-cut='true'] .hero-cut { clip-path: polygon(120% 0, 130% 0, 130% 100%, 104% 100%); }
+.hero-layer[data-cut='true'] img { animation-play-state: paused; }
+.hero-layer[data-ready='true'] img { animation-play-state: running; }
+.hero-layer[data-cut='true'][data-ready='true'] .hero-cut { animation: cut 1300ms var(--cut) forwards; }
+@keyframes cut { to { clip-path: polygon(-4% 0, 130% 0, 130% 100%, -20% 100%); } }
+.hero-blade-line { position: absolute; inset: 0; opacity: 0; background: linear-gradient(var(--orange-400), #fff1dc 45%, var(--orange-500)); clip-path: polygon(120% 0, 120.22% 0, 104.22% 100%, 104% 100%); }
+.hero-layer[data-ready='true'] .hero-blade-line { opacity: 1; animation: cut-line 1300ms var(--cut) forwards; }
+@keyframes cut-line { to { clip-path: polygon(-4% 0, -3.78% 0, -19.78% 100%, -20% 100%); } }
+
+.hero-control i { transform: scaleX(0); }
+.hero[data-live='true'] .hero-control i { transform: none; animation: draw 7s linear; }
+.hero[data-paused='true'] .hero-control i { animation-play-state: paused; }
+.hero-count b { animation: count-in 600ms var(--glide); }
+@keyframes count-in { from { opacity: 0; transform: translateY(10px); } }
+
+@keyframes slide { to { transform: translateX(-50%); } }
+.marquee-track { animation: slide 40s linear infinite; }
+
+/* ---------- Sections, once, as they come into view ---------- */
+
+[data-state='wait']:not([data-stagger]), [data-state='wait'][data-stagger] > * { opacity: 0; }
+[data-state='in']:not([data-stagger], [data-reveal='head'], [data-reveal='photo']) { animation: rise var(--dur-reveal) var(--glide) backwards; }
+[data-state='in'][data-stagger] > * { animation: rise var(--dur-reveal) var(--glide) backwards; }
+[data-stagger] > :nth-child(2) { animation-delay: var(--stagger) !important; }
+[data-stagger] > :nth-child(3) { animation-delay: calc(var(--stagger) * 2) !important; }
+[data-stagger] > :nth-child(4) { animation-delay: calc(var(--stagger) * 3) !important; }
+[data-stagger] > :nth-child(5) { animation-delay: calc(var(--stagger) * 4) !important; }
+[data-stagger] > :nth-child(6) { animation-delay: calc(var(--stagger) * 5) !important; }
+
+/* Headings: the line draws, the title rises from behind its edge, the text follows */
+[data-reveal='head'][data-state='in'] .eyebrow { animation: fade 700ms var(--ease) backwards; }
+[data-reveal='head'][data-state='in'] .eyebrow::before { animation: draw 900ms var(--glide) backwards; }
+[data-reveal='head'][data-state='in'] .title > span { animation: lift-in 1100ms 80ms var(--glide) backwards; }
+[data-reveal='head'][data-state='in'] :is(p:not(.eyebrow), .btn, .chips, .points, .contact-links) { animation: rise var(--dur-reveal) 220ms var(--glide) backwards; }
+.page-hero .title > span { animation: lift-in 1100ms 60ms var(--glide) backwards; }
+.page-hero-copy > :not(.title) { animation: rise var(--dur-reveal) 220ms var(--glide) backwards; }
+.page-hero-copy ~ *, .product-info > *, .product-photos { animation: rise var(--dur-reveal) 320ms var(--glide) backwards; }
+.product-info > * { animation-delay: 140ms; }
+
+/* Photos and photo cards: uncovered from below while the picture settles */
+[data-reveal='photo'][data-state='in'] { animation: uncover 1200ms var(--glide) backwards; }
+[data-reveal='photo'][data-state='in'] .photo-settle, [data-reveal='photo'][data-state='in'] > img { animation: settle 1600ms var(--glide) backwards; }
+[data-reveal='cards'][data-state='in'] > * { animation: uncover 1200ms var(--glide) backwards; }
+[data-reveal='cards'][data-state='in'] > * > img, [data-reveal='cards'][data-state='in'] .family-photo img { animation: settle 1800ms var(--glide) backwards; }
+
+/* ---------- Four blade cards: no spinning ---------- */
+
+/* Each blade glides in from the right as its card opens */
+[data-reveal='cards'][data-state='in'] .family-blade { animation: glide-in 1500ms 150ms var(--glide) backwards; }
+@keyframes glide-in { from { opacity: 0; transform: translateX(22%); } }
+
+.family-blade img, .family-shine { transition: transform 900ms var(--glide); }
+.family-blade::before { transition: opacity 900ms var(--glide), transform 900ms var(--glide); }
+.family-photo { transition: transform 1400ms var(--glide); }
+.photo-card > img, .feature-photo img { transition: transform 1200ms var(--glide); }
+
+@media (hover: hover) and (pointer: fine) {
+  .hero:has(.hero-control:hover) .hero-control i, .marquee:hover .marquee-track { animation-play-state: paused; }
+  .family:hover .family-photo { transform: scale(1.06); }
+  .family:hover :is(.family-blade img, .family-shine) { transform: translateY(-14px) scale(1.045); }
+  .family:hover .family-blade::before { opacity: 1; transform: scaleX(.92); }
+  .family:hover .family-shine::after { transform: translateX(100%); transition: transform 1200ms var(--glide); }
+  .photo-card:hover > img, .features li:hover img { transform: scale(1.05); }
+}
+
+/* ---------- Small parts ---------- */
+
+.fade-in { animation: fade 300ms var(--ease); }
+.crossfade [data-incoming] { opacity: 0; }
+.crossfade [data-incoming][data-ready] { opacity: 1; animation: melt 700ms var(--glide); }
+@keyframes melt { from { opacity: 0; transform: scale(1.04); } }
+.gallery-copy > * { animation: rise 800ms var(--glide) backwards; }
+.gallery-copy > :nth-child(2) { animation-delay: 60ms; }
+.gallery-copy > :nth-child(3) { animation-delay: 120ms; }
+.thumbs { animation: fade 500ms var(--ease); }
+
+.finder-result > * { transition: opacity 400ms var(--ease); }
+.finder-result[data-loading='true'] > :is(.rpm, dl) { opacity: .15; transition-duration: 0s; }
+
+@keyframes pop { from { opacity: 0; transform: scale(.6); } }
+.pop[data-state='in'] .tick { animation: pop 600ms 120ms var(--glide) backwards; }
+
+/* Map: countries fill one by one, routes are drawn, then the pins land */
+@keyframes drop { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes route { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.world[data-state='in'] :is(.country, .country-on) { animation: fade 700ms 300ms var(--ease) backwards; }
+.world[data-state='in'] .country:nth-of-type(3) { animation-delay: 450ms; }
+.world[data-state='in'] .country:nth-of-type(4) { animation-delay: 600ms; }
+.world[data-state='in'] .country:nth-of-type(5) { animation-delay: 750ms; }
+/* Dashes keep travelling from Pakistan to each office */
+@keyframes flow { to { stroke-dashoffset: -11; } }
+.routes path { animation: flow 900ms linear infinite; }
+.world[data-state='in'] #route-mask path { animation: route 1500ms 900ms var(--cut) backwards; }
+.world[data-state='in'] :is(.pin, .map-label) { animation: drop 800ms 1700ms var(--glide) backwards; }
+.world[data-state='in'] :is(.pin:first-of-type, .map-label-pk) { animation-delay: 700ms; }
+
+.alert { animation: drop var(--dur-base) var(--ease); }
+.lightbox[open] { animation: fade var(--dur-base) var(--ease); }
+
+/* ---------- Tied to scrolling, run by the browser with no script ---------- */
+@supports (animation-timeline: view()) {
+  @keyframes drift { from { transform: scale(1.12) translateY(3.5%); } to { transform: scale(1.12) translateY(-3.5%); } }
+  .drift img { animation: drift linear both; animation-timeline: view(); }
+  @keyframes hero-away { to { opacity: .15; transform: translateY(90px); } }
+  @keyframes stage-away { to { transform: translateY(140px); } }
+  .hero-content { animation: hero-away linear both; animation-timeline: scroll(root); animation-range: 0 760px; }
+  .hero-stage { animation: stage-away linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
+}
+
+/* Page change: a soft fade, with the header held still */
+.header { view-transition-name: header; }
+::view-transition-old(root) { animation: fade 160ms var(--ease-exit) reverse both; }
+::view-transition-new(root) { animation: fade 400ms var(--ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-property: opacity, color, background-color, border-color !important; transition-duration: 1ms !important; transition-delay: 0s !important; }
+  .crossfade [data-incoming][data-ready] { animation: fade 1ms !important; }
+  .hero-layer[data-cut='true'][data-ready='true'] .hero-cut { animation: cut 1ms forwards !important; }
+  .hero-blade-line { display: none; }
+  .marquee { overflow-x: auto; }
+}

@@ -1,0 +1,29 @@
+@font-face { font-family: 'Inter'; src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Host Grotesk'; src: url('@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: 'Wordmark'; src: url('../fonts/wordmark.woff2') format('woff2'); font-weight: 200 800; font-display: swap; } /* Plus Jakarta Sans, only the letters in the logo */
+/* Fallbacks sized like the real fonts, so text does not jump when they load. */
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'); size-adjust: 107%; ascent-override: 90%; descent-override: 22%; line-gap-override: 0%; }
+@font-face { font-family: 'Host Fallback'; src: local('Arial'); size-adjust: 103%; ascent-override: 94%; descent-override: 25%; line-gap-override: 0%; }
+
+:root {
+  color-scheme: light;
+  /* Colours, named as in the Figma variables */
+  --navy-950: #070f1f; --navy-900: #0b1f3f; --navy-800: #0e2a54; --navy-700: #1b3a6b;
+  --slate-600: #3e4e66; --slate-500: #5a6b82; --slate-400: #9aa6b8; --slate-200: #d3dce7;
+  --sand-50: #fbfaf7; --sand-100: #f4f2ee; --sand-200: #ece8e1; --sand-300: #e6e2da;
+  --orange-50: #fdf1e7; --orange-400: #f59a50; --orange-500: #e8762b; --orange-600: #c95f1e; --orange-700: #b4521a;
+  --white: #fff; --red-600: #c42e2e; --red-50: #fcf0f0; --green-700: #17733d; --green-50: #edfaf2;
+  --radius-xs: 4px; --radius-sm: 8px; --radius: 16px;
+  --display: 'Host Grotesk', 'Host Fallback', sans-serif;
+  --body: 'Inter', 'Inter Fallback', sans-serif;
+  --gutter: clamp(16px, 6.667vw, 96px);
+  --section: clamp(72px, 8.334vw, 120px);
+  --gap: clamp(32px, 3.334vw, 48px);
+
+  /* Motion spec timings for small feedback */
+  --dur-fast: 150ms; --dur-base: 250ms; --stagger: 80ms;
+  --ease: cubic-bezier(.2, 0, 0, 1); --ease-exit: cubic-bezier(.4, 0, 1, 1);
+  /* Longer, softer curves for reveals and the hero */
+  --dur-slow: 700ms; --dur-reveal: 1000ms;
+  --glide: cubic-bezier(.16, 1, .3, 1); --cut: cubic-bezier(.76, 0, .24, 1);
+}

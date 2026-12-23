@@ -1,0 +1,51 @@
+.hero { position: relative; display: grid; min-height: 800px; background: var(--navy-950); color: var(--slate-200); overflow: hidden; isolation: isolate; }
+.hero-stage { position: absolute; inset: 0; z-index: -1; }
+.hero-photos { position: absolute; inset: -16px; }
+.hero-layer, .hero-cut, .hero-layer img, .hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-cut { overflow: hidden; }
+.hero-layer img { object-fit: cover; object-position: 75% 50%; }
+.hero-shade { background: linear-gradient(transparent 57%, rgb(7 15 31 / .75)), linear-gradient(90deg, rgb(7 15 31 / .96), rgb(7 15 31 / .82) 42%, rgb(7 15 31 / .1) 75%, rgb(7 15 31 / 0)), rgb(0 0 0 / .1); }
+.hero-body { display: grid; align-content: end; gap: 66px; padding-block: 69px; }
+.hero-content { display: grid; justify-items: start; gap: 28px; }
+.hero-chip { padding: 7px 11px; border: 1px solid rgb(255 255 255 / .18); border-radius: 999px; background: rgb(255 255 255 / .08); color: var(--white); font: 500 13px/16px var(--body); }
+.hero h1 { font-size: clamp(38px, 5.556vw, 80px); line-height: 1.05; color: var(--white); }
+.hero h1 .accent { color: var(--orange-500); }
+.line { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+.line > span { display: block; }
+.hero-text { max-width: 595px; font-size: 18px; line-height: 29px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+.hero-foot { display: grid; gap: 24px; }
+.hero-control { display: flex; align-items: center; justify-content: flex-end; height: 16px; }
+.hero-control button { flex: none; display: grid; align-items: center; height: 44px; padding: 0 3px; }
+.hero-control button > span { display: block; width: 16px; height: 3px; border-radius: 4px; overflow: hidden; background: rgb(255 255 255 / .28); transition: width 600ms var(--glide); }
+.hero-control [aria-pressed='true'] > span { width: 40px; }
+.hero-control i { display: block; height: 100%; border-radius: 4px; background: var(--orange-500); transform-origin: left; }
+.hero-control .hero-count { width: 62px; padding: 0 0 0 13px; align-items: center; white-space: pre; font: 500 13px/16px var(--body); font-variant-numeric: tabular-nums; color: var(--slate-200); display: flex; }
+.hero-count b { font-weight: 500; }
+.hero-trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid rgb(255 255 255 / .14); border-radius: var(--radius); background: rgb(24 32 48 / .72); } /* a tint instead of a live blur: the photo behind it moves */
+.hero-trust li { display: flex; align-items: center; gap: 14px; height: 94px; padding: 0 20px 0 28px; border-radius: var(--radius); }
+.hero-trust li + li { box-shadow: inset 1px 0 rgb(255 255 255 / .12); }
+.hero-trust .icon-tile { width: 42px; height: 42px; background: rgb(232 118 43 / .16); color: var(--orange-400); }
+.hero-trust li > span:last-child { display: grid; gap: 2px; }
+.hero-trust strong { color: var(--white); font: 600 18px/24px var(--display); letter-spacing: -.005em; }
+.hero-trust small { color: var(--slate-400); }
+
+.marquee { overflow: hidden; height: 80px; background: var(--orange-500); color: var(--navy-950); }
+.marquee-track { display: flex; width: max-content; height: 100%; }
+.marquee ul { display: flex; align-items: center; flex: none; }
+.marquee li { display: flex; align-items: center; gap: 31px; padding-right: 31px; font: 700 20px/28px var(--display); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.marquee li::after { content: ''; width: 12px; height: 12px; border-radius: 4px; background: var(--navy-950); transform: rotate(45deg); }
+
+@media (max-width: 1160px) {
+  .hero-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-trust li:nth-child(3) { box-shadow: none; }
+}
+@media (max-width: 800px) { .hero-shade { background: linear-gradient(rgb(7 15 31 / .62), rgb(7 15 31 / .8)); } }
+@media (max-width: 640px) {
+  .hero { min-height: 0; }
+  .hero-body { padding-block: 56px 32px; gap: 40px; }
+  .hero-trust li { height: auto; padding: 14px 12px; gap: 10px; align-items: flex-start; }
+  .hero-trust .icon-tile { width: 32px; height: 32px; }
+  .hero-trust strong { font-size: 15px; line-height: 19px; }
+  .marquee { height: 64px; }
+}
